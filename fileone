@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desk Catalog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background-color: #1e90ff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .product-card h3 {
+      margin: 10px 0;
+    }
+    .product-card button {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lead-form {
+      background: white;
+      padding: 20px;
+      margin-top: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lead-form input, .lead-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .lead-form button {
+      width: 100%;
+      background-color: #28a745;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .thankyou {
+      text-align: center;
+      color: green;
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Professional Desk Catalog</h1>
+    <p>Choose your desk and submit your request!</p>
+  </header>
+
+  <div class="container">
+    <div class="product-grid" id="productGrid">
+      <!-- Products will be dynamically inserted here -->
+    </div>
+
+    <div class="lead-form">
+      <h2>Request a Quote</h2>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <input type="text" id="company" placeholder="Company / School">
+      <textarea id="message" placeholder="Your message"></textarea>
+      <button onclick="submitLead()">Submit</button>
+      <p class="thankyou" id="thankyou">Thank you! We will contact you soon.</p>
+    </div>
+  </div>
+
+  <script>
+    // Sample desk products
+    const products = [
+      {name: "Executive Desk", img: "https://via.placeholder.com/300x150?text=Executive+Desk"},
+      {name: "Standing Desk", img: "https://via.placeholder.com/300x150?text=Standing+Desk"},
+      {name: "Classroom Desk", img: "https://via.placeholder.com/300x150?text=Classroom+Desk"},
+      {name: "Collaborative Desk", img: "https://via.placeholder.com/300x150?text=Collaborative+Desk"}
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.innerHTML = `
+        <img src="${product.img}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <button onclick="selectProduct('${product.name}')">Select</button>
+      `;
+      productGrid.appendChild(card);
+    });
+
+    let selectedProduct = null;
+
+    function selectProduct(productName) {
+      selectedProduct = productName;
+      alert(`You selected: ${productName}`);
+    }
+
+    function submitLead() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const company = document.getElementById("company").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email) {
+        alert("Please enter your name and email.");
+        return;
+      }
+
+      // Here, normally you would send data to a backend / API
+      console.log("Lead submitted:", {name, email, company, message, selectedProduct});
+
+      document.getElementById("thankyou").style.display = "block";
+
+      // Reset form
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("company").value = "";
+      document.getElementById("message").value = "";
+      selectedProduct = null;
+    }
+  </script>
+</body>
+</html>
